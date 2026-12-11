@@ -44,4 +44,4 @@ pip install -r requirements.txt
 jupyter lab notebooks/lab03_cv_prototyping.ipynb
 ```
 
-Ultralytics downloads the `yolov8n.pt` and `yolov8m.pt` weights on first use. Latency depends on hardware; the figures above come from one CPU run.
+Ultralytics downloads the `yolov8n.pt` and `yolov8m.pt` weights on first use. Latency depends on hardware; the figures above come from a single lab run.
