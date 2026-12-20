@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # requirements.txt also pins Jupyter; the tests only need the packages below.
+      # The headless OpenCV build replaces the normal one, which needs a display library.
+      - name: Install
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install ultralytics pytest
+          pip uninstall -y opencv-python
+          pip install --force-reinstall opencv-python-headless
+      - run: python -m pytest
